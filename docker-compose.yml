@@ -6,7 +6,7 @@ services:
       POSTGRES_PASSWORD: apppass
       POSTGRES_DB: appdb
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -47,6 +47,16 @@ services:
       DB_INIT_RETRY_DELAY_MS: "2000"
     ports:
       - "3002:3000"
+
+  adminer:
+    image: adminer
+    depends_on:
+      pgbouncer:
+        condition: service_healthy
+    environment:
+      ADMINER_DEFAULT_SERVER: pgbouncer:6432
+    ports:
+      - "8086:8080"
 
 volumes:
   pgdata:
