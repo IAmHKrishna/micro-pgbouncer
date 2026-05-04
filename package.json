@@ -5,7 +5,12 @@
   "scripts": {
     "build": "tsc",
     "start": "node dist/server.js",
-    "dev": "ts-node-dev --respawn src/server.ts"
+    "start:micro": "node dist/micro.js",
+    "dev": "ts-node-dev --respawn src/server.ts",
+    "dev:micro": "ts-node-dev --respawn src/micro.ts",
+    "test": "node scripts/test-all.mjs",
+    "test:app": "node scripts/test-app.mjs",
+    "test:micro": "node scripts/test-micro.mjs"
   },
   "dependencies": {
     "dotenv": "^16.4.5",
