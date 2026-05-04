@@ -1,7 +1,7 @@
 import express, { Request, Response } from "express";
 import dotenv from "dotenv";
 import { create } from "express-handlebars";
-import { initializeDatabase } from "./data-source";
+import { databaseApplicationName, initializeDatabase } from "./data-source";
 import { Todo } from "./entity/Todo";
 
 dotenv.config();
@@ -26,6 +26,7 @@ async function startServer() {
     res.status(isConnected ? 200 : 503).json({
       ok: isConnected,
       service: "todo-app",
+      databaseApplicationName,
       databaseHost: process.env.DB_HOST ?? "localhost",
       databasePort: Number(process.env.DB_PORT ?? 5432)
     });

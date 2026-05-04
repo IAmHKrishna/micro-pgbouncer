@@ -37,11 +37,13 @@ services:
       pgbouncer:
         condition: service_healthy
     environment:
+      SERVICE_NAME: todo-app
       DB_HOST: pgbouncer
       DB_PORT: "6432"
       DB_USER: appuser
       DB_PASS: apppass
       DB_NAME: appdb
+      DB_APPLICATION_NAME: todo-app
       PORT: "3000"
       DB_INIT_RETRIES: "15"
       DB_INIT_RETRY_DELAY_MS: "2000"
@@ -55,12 +57,14 @@ services:
       pgbouncer:
         condition: service_healthy
     environment:
+      SERVICE_NAME: micro-service
       PORT: "4000"
       DB_HOST: pgbouncer
       DB_PORT: "6432"
       DB_USER: appuser
       DB_PASS: apppass
       DB_NAME: appdb
+      DB_APPLICATION_NAME: micro-service
       DB_INIT_RETRIES: "15"
       DB_INIT_RETRY_DELAY_MS: "2000"
     ports:

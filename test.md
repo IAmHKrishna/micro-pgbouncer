@@ -40,3 +40,15 @@ Expected:
 - app health returns `service: "todo-app"`
 - micro health returns `service: "micro-service"`
 - `npm test` should end with `All service smoke tests passed`
+
+
+
+<!-- test case -->
+
+
+curl http://localhost:8088/gateway/health
+curl http://localhost:8088/health
+curl http://localhost:8088/api/todos
+curl http://localhost:8088/micro/health
+curl http://localhost:8088/micro/api/info
+curl http://localhost:8088/micro/api/time

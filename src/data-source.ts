@@ -2,6 +2,9 @@ import "reflect-metadata";
 import { DataSource } from "typeorm";
 import { Todo } from "./entity/Todo";
 
+export const databaseApplicationName =
+  process.env.DB_APPLICATION_NAME ?? process.env.SERVICE_NAME ?? "todo-app";
+
 export const AppDataSource = new DataSource({
   type: "postgres",
   host: process.env.DB_HOST ?? "localhost",
@@ -13,7 +16,8 @@ export const AppDataSource = new DataSource({
   synchronize: true,
   extra: {
     max: Number(process.env.DB_POOL_MAX ?? 10),
-    connectionTimeoutMillis: Number(process.env.DB_CONNECT_TIMEOUT_MS ?? 5000)
+    connectionTimeoutMillis: Number(process.env.DB_CONNECT_TIMEOUT_MS ?? 5000),
+    application_name: databaseApplicationName
   }
 });
 

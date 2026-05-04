@@ -1,5 +1,5 @@
 import express, { Request, Response } from "express";
-import { initializeDatabase } from "./data-source";
+import { databaseApplicationName, initializeDatabase } from "./data-source";
 import { Todo } from "./entity/Todo";
 
 const app = express();
@@ -25,6 +25,7 @@ async function startMicroservice() {
       ok: dataSource.isInitialized,
       service: "micro-service",
       port,
+      databaseApplicationName,
       databaseHost: process.env.DB_HOST ?? "localhost",
       databasePort: Number(process.env.DB_PORT ?? 5432)
     });
@@ -35,7 +36,8 @@ async function startMicroservice() {
       name: "micro-service",
       description: "A lightweight service behind the Nginx gateway.",
       version: "1.0.0",
-      database: "postgres via pgbouncer"
+      database: "postgres via pgbouncer",
+      databaseApplicationName
     });
   });
 
